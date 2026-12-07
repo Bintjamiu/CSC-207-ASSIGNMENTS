@@ -1,16 +1,29 @@
-##include <iostream>
+#include <iostream>
 using namespace std;
 
 int main() {
-    double celsius, fahrenheit;
+    int num;
+    bool isPrime = true;
 
-    cout << "Enter temperature in Celsius: ";
-    cin >> celsius;
+    cout << "Enter a number: ";
+    cin >> num;
 
-    fahrenheit = (celsius * 9.0 / 5.0) + 32;
+    if (num <= 1) {
+        isPrime = false;
+    } else {
+        for (int i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+    }
 
-    cout << "Temperature in Fahrenheit: "
-         << fahrenheit << endl;
+    if (isPrime) {
+        cout << num << " is a prime number.";
+    } else {
+        cout << num << " is not a prime number.";
+    }
 
     return 0;
 }
